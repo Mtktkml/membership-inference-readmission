@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Undefended model (D0): utility and leakage, mean $\pm$ std over seeds.}
+\small
+\begin{tabular}{lccccccccc}
+\toprule
+setting & train acc & test acc & test F1 & test ROC-AUC & AUC loss attack & AUC shadow attack & TPR@1\%FPR shadow & advantage shadow & runs \\
+\midrule
+Readmission, MLP 150-256-128-2 & 1.000 $\pm$ 0.000 & 0.569 $\pm$ 0.007 & 0.520 $\pm$ 0.013 & 0.592 $\pm$ 0.008 & 0.803 $\pm$ 0.008 & 0.839 $\pm$ 0.018 & 0.031 $\pm$ 0.013 & 0.618 $\pm$ 0.032 & 10 \\
+Adult, MLP 91-256-128-2 & 0.972 $\pm$ 0.005 & 0.815 $\pm$ 0.008 & 0.598 $\pm$ 0.022 & 0.853 $\pm$ 0.010 & 0.560 $\pm$ 0.009 & 0.617 $\pm$ 0.010 & 0.017 $\pm$ 0.007 & 0.164 $\pm$ 0.011 & 10 \\
+Readmission, MLP 150-512-256-128-2 & 1.000 $\pm$ 0.000 & 0.571 $\pm$ 0.008 & 0.529 $\pm$ 0.010 & 0.595 $\pm$ 0.008 & 0.828 $\pm$ 0.011 & 0.833 $\pm$ 0.011 & 0.031 $\pm$ 0.008 & 0.634 $\pm$ 0.017 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}

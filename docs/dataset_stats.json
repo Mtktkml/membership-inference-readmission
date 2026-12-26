@@ -1,0 +1,63 @@
+{
+  "huggingface": {
+    "rows": 101763,
+    "features": 150,
+    "numeric_features": [
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "number_diagnoses"
+    ],
+    "binary_features": [
+      "change",
+      "diabetesMed"
+    ],
+    "one_hot_groups": {
+      "race": 5,
+      "gender": 2,
+      "age": 5,
+      "admission_type_id": 4,
+      "discharge_disposition_id": 2,
+      "admission_source_id": 4,
+      "medical_specialty": 16,
+      "diag_1": 13,
+      "diag_2": 13,
+      "diag_3": 13,
+      "metformin": 4,
+      "repaglinide": 4,
+      "nateglinide": 4,
+      "chlorpropamide": 4,
+      "glimepiride": 4,
+      "glipizide": 4,
+      "glyburide": 4,
+      "pioglitazone": 4,
+      "rosiglitazone": 4,
+      "acarbose": 4,
+      "miglitol": 4,
+      "tolazamide": 3,
+      "insulin": 4,
+      "glyburide-metformin": 4,
+      "A1Cresult": 4,
+      "max_glu_serum": 4
+    },
+    "positive_rate": 0.4609,
+    "majority_class_accuracy": 0.5391,
+    "missing_values": 0,
+    "exact_duplicate_rows": 4,
+    "positive_rate_train": 0.4614,
+    "positive_rate_test": 0.4588
+  },
+  "patient_recovery": {
+    "uci_rows": 101763,
+    "uci_patients": 71515,
+    "hf_rows_matched_uniquely": 101324,
+    "hf_match_rate": 0.9957,
+    "label_agreement_on_matched_rows": 1.0,
+    "rows_of_patients_with_several_encounters": 0.4616,
+    "nonmembers_sharing_a_patient_with_a_member": 0.0353
+  }
+}
