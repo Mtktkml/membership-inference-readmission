@@ -1,0 +1,16 @@
+# Data is downloaded by scripts/download_data.py and never committed.
+data/
+
+# Raw experiment outputs are regenerated; final tables and figures live in figures/.
+results/*
+!results/.gitkeep
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Office files and lock files are not part of the code repository.
+*.pptx
+*.docx
+~$*
