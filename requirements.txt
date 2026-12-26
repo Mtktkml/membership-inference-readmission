@@ -1,0 +1,7 @@
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.8.0
+torch==2.0.1
+opacus==1.4.1
+matplotlib==3.7.2
+pytest==7.1.3

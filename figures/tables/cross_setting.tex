@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Key results on every dataset and model setting (mean $\pm$ std over seeds).}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+setting & D0 test acc & D0 AUC & early-stop test acc & early-stop AUC & DP eps=10 test acc & DP eps=10 AUC & retrain forget AUC & grad. ascent forget AUC \\
+\midrule
+Readmission, MLP 150-256-128-2 & 0.569 $\pm$ 0.007 & 0.839 $\pm$ 0.018 & 0.600 $\pm$ 0.008 & 0.554 $\pm$ 0.022 & 0.594 $\pm$ 0.013 & 0.526 $\pm$ 0.006 & 0.501 $\pm$ 0.011 & 0.505 $\pm$ 0.014 \\
+Adult, MLP 91-256-128-2 & 0.815 $\pm$ 0.008 & 0.617 $\pm$ 0.010 & 0.839 $\pm$ 0.007 & 0.516 $\pm$ 0.006 & 0.831 $\pm$ 0.006 & 0.498 $\pm$ 0.005 & 0.503 $\pm$ 0.016 & 0.499 $\pm$ 0.011 \\
+Readmission, MLP 150-512-256-128-2 & 0.571 $\pm$ 0.008 & 0.833 $\pm$ 0.011 & 0.600 $\pm$ 0.004 & 0.559 $\pm$ 0.010 & 0.601 $\pm$ 0.006 & 0.527 $\pm$ 0.008 & 0.491 $\pm$ 0.008 & 0.501 $\pm$ 0.006 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Record-level and patient-level leakage with record-level and patient-disjoint splits.}
+\small
+\begin{tabular}{lcccc}
+\toprule
+configuration & record AUC (shadow) & patient AUC (shadow) & patient AUC, ≥2 records & non-members sharing a patient \\
+\midrule
+D0\_patient & 0.834 $\pm$ 0.045 & 0.856 $\pm$ 0.051 & 0.957 $\pm$ 0.066 & 0.000 \\
+D0\_record & 0.839 $\pm$ 0.018 & - & - & 0.035 \\
+D1a\_patient & 0.635 $\pm$ 0.008 & 0.651 $\pm$ 0.012 & 0.738 $\pm$ 0.016 & 0.000 \\
+D1a\_record & 0.632 $\pm$ 0.006 & - & - & 0.035 \\
+D2\_eps10\_patient & 0.532 $\pm$ 0.007 & 0.536 $\pm$ 0.007 & 0.548 $\pm$ 0.019 & 0.000 \\
+D2\_eps10\_record & 0.526 $\pm$ 0.006 & - & - & 0.035 \\
+\bottomrule
+\end{tabular}
+\end{table}
