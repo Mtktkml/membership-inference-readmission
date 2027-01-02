@@ -189,7 +189,7 @@ def figure_gap() -> None:
         mask = d["variant"] == variant
         ax.scatter(gap[mask], d.loc[mask, "auc_shadow"], s=10, color=color, label=variant, alpha=0.7)
     ax.axhline(0.5, color=GREY, linestyle=":", linewidth=1)
-    ax.set_xlabel("generalisation gap (train − test accuracy)")
+    ax.set_xlabel("generalization gap (train − test accuracy)")
     ax.set_ylabel("shadow-attack AUC")
     ax.legend(frameon=False, fontsize=6, loc="upper left")
     save(fig, "fig_gap")
@@ -223,7 +223,8 @@ def figure_privacy_utility() -> None:
     band(axes[1], eps[order], *series("test_acc"), GREEN, "accuracy")
     band(axes[1], eps[order], *series("test_roc_auc"), PURPLE, "ROC-AUC")
     axes[1].axhline(main["test_majority_acc"].mean(), color=GREY, linestyle=":", linewidth=1)
-    axes[1].text(0.55, main["test_majority_acc"].mean() - 0.012, "majority class", color=GREY, fontsize=7)
+    axes[1].set_ylim(bottom=main["test_majority_acc"].mean() - 0.022)
+    axes[1].text(0.55, main["test_majority_acc"].mean() - 0.016, "majority class", color=GREY, fontsize=7)
     axes[1].set_title("Utility")
     band(axes[2], eps[order], *series("test_f1"), RED, "F1")
     axes[2].set_title("F1 (readmitted class)")
@@ -231,7 +232,7 @@ def figure_privacy_utility() -> None:
         ax.set_xscale("log")
         ax.set_xlabel(r"$\varepsilon$")
     axes[0].legend(frameon=False, loc="center right", fontsize=7)
-    axes[1].legend(frameon=False, loc="lower right", fontsize=7)
+    axes[1].legend(frameon=False, loc="center right", bbox_to_anchor=(1.0, 0.3), fontsize=7)
     fig.tight_layout()
     save(fig, "fig_privacy_utility")
 
@@ -258,7 +259,10 @@ def figure_unlearning() -> None:
     if d.empty:
         return
     s = mean_std(d, "method", ["auc_forget", "auc_forget_shadow", "test_acc", "auc_holdout", "auc_holdout_after_relearn"])
-    colors = {"D0 original": GREY, "Exact retrain": GREEN}
+    names = {"D0 original": "Original model", "Exact retrain": "Exact retraining",
+             "Fine-tune on retain (tuned)": "Fine-tuning (tuned)"}
+    s = s.rename(index=names)
+    colors = {"Original model": GREY, "Exact retraining": GREEN}
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"width_ratios": [1.15, 1]})
     for method in s.index:
         color = colors.get(method, BLUE if "tuned" in method else ORANGE)
@@ -272,8 +276,8 @@ def figure_unlearning() -> None:
     axes[0].set_ylabel("attack AUC (forgotten)")
     axes[0].set_title("Forgetting versus utility")
     idx = np.arange(len(s))
-    axes[1].barh(idx + 0.2, s["auc_holdout_mean"], 0.4, color=SKY, label="after unlearning")
-    axes[1].barh(idx - 0.2, s["auc_holdout_after_relearn_mean"], 0.4, color=RED, label="after relearning on 50 records")
+    axes[1].barh(idx - 0.2, s["auc_holdout_mean"], 0.4, color=SKY, label="after unlearning")
+    axes[1].barh(idx + 0.2, s["auc_holdout_after_relearn_mean"], 0.4, color=RED, label="after relearning on 50 records")
     axes[1].set_yticks(idx, s.index, fontsize=6)
     axes[1].invert_yaxis()
     axes[1].axvline(0.5, color=GREY, linestyle=":", linewidth=1)
