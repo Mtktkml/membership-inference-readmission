@@ -79,8 +79,8 @@ label of the records it tests, the model family and the training recipe.
 
 **Finding that shapes the interpretation.** On the undefended model the loss attack has an AUC of about 0.80
 but a TPR of **0.000** at 1% FPR. This is not a numerical artefact: with float64 log-probabilities the value is
-also 0. About 13% of the non-members are predicted with probability exactly 1.0 for their true class, so
-the records with the smallest loss are non-members as often as members. The attack is good on average
+also 0. About 13% of the non-members are predicted with probability exactly 1.0 for their true class,
+tied with about 28% of the members, so even the strictest threshold flags far more than 1% of the non-members. The attack is good on average
 and unable to name a confident member. Reporting AUC alone would hide this.
 
 **Unlearning (D3)** uses the loss attack with the forget set as the "members" and the non-members as the
